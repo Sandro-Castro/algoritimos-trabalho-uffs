@@ -1,6 +1,9 @@
 #Estudante: Sandro de Oliveira de Castro
 
-#usando __init__ e self para melhorar o fluxo do código, init como construtor e self para não criar elementos vazios, baseado no trabalho de exemplo disponibilizado no SIGAA.
+# Utilizando __init__ para inicializar os atributos das tarefas
+# e self para acessar os atributos de cada objeto individualmente,
+# com base no trabalho de exemplo disponibilizado no SIGAA.
+
 class Tarefa:
     proximoId = 1
 
@@ -37,7 +40,7 @@ def cadastrarTarefa(afazeres):
     afazeres.append(tarefa)
     print("Tarefa cadastrada com sucesso!")
 
-def vizualizarTarefas(afazeres):
+def visualizarTarefa(afazeres):
     if not afazeres:
         print("Nenhuma tarefa cadastrada no sistema até o momento")
         return None
@@ -51,12 +54,12 @@ def vizualizarTarefas(afazeres):
 def concluirTarefa(afazeres): 
     print("\n--- Concluir tarefa ---")
 
-    escolhaTarefa = int(input("Informe o número da tarefa que deseja marcar como concluída: "))
+    escolhaTarefa = input("Informe o número da tarefa que deseja marcar como concluída: ").strip
 
     encontrou = False
 
     for tarefa in afazeres:
-        if escolhaTarefa == tarefa.id:
+        if escolhaTarefa == str(tarefa.id):
             tarefa.situacao = "Concluída"
             print("Tarefa marcada como concluída!")
             print(f"\nid {tarefa.id} | descrição: {tarefa.descricao} | prioridade: {tarefa.prioridade} | situação: {tarefa.situacao}")
@@ -69,12 +72,12 @@ def concluirTarefa(afazeres):
 def reabrirTarefa(afazeres):
     print("\n--- Reabrir tarefa ---")
 
-    escolhaTarefa = int(input("Informe o número da tarefa que deseja marcar como Ativa: "))
+    escolhaTarefa = input("Informe o número da tarefa que deseja marcar como Ativa: ").strip
 
     encontrou = False
 
     for tarefa in afazeres:
-        if escolhaTarefa == tarefa.id:
+        if escolhaTarefa == str(tarefa.id):
             tarefa.situacao = "Ativa"
             print("Tarefa marcada como Ativa!")
             print(f"\nid {tarefa.id} | descrição: {tarefa.descricao} | prioridade: {tarefa.prioridade} | situação: {tarefa.situacao}")
@@ -95,10 +98,10 @@ def editarTarefa(afazeres):
         print("Opção inválida!")
         return
 
-    escolhaTarefa = int(input("Informe o ID da tarefa que deseja editar: "))
+    escolhaTarefa = input("Informe o ID da tarefa que deseja editar: ").strip
 
     for tarefa in afazeres:
-        if escolhaTarefa == tarefa.id:
+        if escolhaTarefa == str(tarefa.id):
 
             print("\nTarefa escolhida:")
             print(f"id {tarefa.id} | descrição: {tarefa.descricao} | prioridade: {tarefa.prioridade} | situação: {tarefa.situacao}")
@@ -140,7 +143,7 @@ def main():
     while True:
         print("\n========== LISTA DE AFAZERES ==========")
         print("1 - Cadastrar Tarefa")
-        print("2 - Vizualizar Tarefas")
+        print("2 - Visualizar Tarefas")
         print("3 - Concluir Tarefa")
         print("4 - Reabrir Tarefa")
         print("5 - Editar Tarefa")
@@ -152,7 +155,7 @@ def main():
         if opcao == '1':
             cadastrarTarefa(afazeres)
         elif opcao == '2':
-            vizualizarTarefas(afazeres)
+            visualizarTarefa(afazeres)
         elif opcao == '3':
             concluirTarefa(afazeres)
         elif opcao == '4':
@@ -163,7 +166,6 @@ def main():
             print("\nEncerrando lista de afazeres.")
             break
         else:
-            print("Digite um número entre 1 e 5 (ou 0 para sair)")
             print("Digite um número entre 1 e 5 (ou 0 para sair)")
 
 main()
